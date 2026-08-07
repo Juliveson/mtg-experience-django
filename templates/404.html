@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section centered-panel">
+  <div class="container">
+    <div class="card confirmation">
+      <p class="error-code">404</p>
+      <h1 class="section-title">Page not found</h1>
+      <p class="prose">The page you are looking for does not exist or has been moved.</p>
+      <div class="button-row button-row--center">
+        <a class="button button--primary" href="{% url 'pages:home' %}">Go home</a>
+        <a class="button button--outline" href="{% url 'pages:contact' %}">Contact us</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

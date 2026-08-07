@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section centered-panel">
+  <div class="container reveal">
+    <div class="card confirmation">
+      <span class="icon-badge icon-badge--lg">
+        <svg class="icon" aria-hidden="true"><use href="#icon-check-circle" /></svg>
+      </span>
+      <h1 class="section-title">Inquiry received</h1>
+      <p class="prose">
+        Thank you. Our team will get back to you shortly with next steps. Bookings and campaign
+        briefs usually get a reply within one working day.
+      </p>
+      <div class="button-row button-row--center">
+        <a class="button button--primary" href="{% url 'pages:contact' %}">Send another inquiry</a>
+        <a class="button button--outline" href="{% url 'pages:home' %}">Back to home</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

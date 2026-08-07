@@ -1,0 +1,46 @@
+{% load static %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "{{ site_root }}/#organization",
+    "name": "{{ brand.name }}",
+    "legalName": "{{ brand.full_name }}",
+    "url": "{{ site_root }}/",
+    "logo": "{{ site_root }}{% static 'img/logo.svg' %}",
+    "image": "{{ site_root }}{% static 'img/og-image.svg' %}",
+    "description": "{{ meta.description }}",
+    "email": "{{ brand.email }}",
+    "telephone": "{{ brand.phone_href }}",
+    "foundingDate": "{{ brand.founding_year }}",
+    "areaServed": "KE",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{ brand.street_address }}",
+      "addressLocality": "{{ brand.locality }}",
+      "addressCountry": "{{ brand.country }}"
+    },
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "contactType": "bookings",
+        "email": "{{ brand.email }}",
+        "telephone": "{{ brand.phone_href }}",
+        "availableLanguage": ["en", "sw"]
+      }
+    ],
+    "sameAs": [{% for social in socials %}"{{ social.href }}"{% if not forloop.last %}, {% endif %}{% endfor %}]
+  }
+</script>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "{{ site_root }}/#website",
+    "url": "{{ site_root }}/",
+    "name": "{{ brand.name }}",
+    "inLanguage": "en-KE",
+    "publisher": { "@id": "{{ site_root }}/#organization" }
+  }
+</script>

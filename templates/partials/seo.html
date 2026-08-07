@@ -1,0 +1,27 @@
+{% load static %}
+{% with title=meta.title|default:"MTG Experience | Talent Management for Creators in Kenya" description=meta.description|default:"MTG Experience is a Nairobi based talent management company representing creators, comedians and entertainers." %}
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}" />
+<link rel="canonical" href="{{ canonical_url }}" />
+<meta name="robots" content="{{ robots_content|default:'index, follow, max-image-preview:large, max-snippet:-1' }}" />
+<meta name="author" content="{{ brand.name }}" />
+<meta name="theme-color" content="#3f4fd0" />
+<meta name="geo.region" content="KE-30" />
+<meta name="geo.placename" content="Nairobi" />
+
+<meta property="og:site_name" content="{{ brand.name }}" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="en_KE" />
+<meta property="og:title" content="{{ title }}" />
+<meta property="og:description" content="{{ description }}" />
+<meta property="og:url" content="{{ canonical_url }}" />
+<meta property="og:image" content="{{ site_root }}{% static 'img/og-image.svg' %}" />
+<meta property="og:image:alt" content="{{ brand.name }} — {{ brand.tagline }}" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{ title }}" />
+<meta name="twitter:description" content="{{ description }}" />
+<meta name="twitter:image" content="{{ site_root }}{% static 'img/og-image.svg' %}" />
+
+{% endwith %}
+{% include "partials/structured_data.html" %}

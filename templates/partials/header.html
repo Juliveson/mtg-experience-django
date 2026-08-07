@@ -1,0 +1,56 @@
+{% load static %}
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a class="brand" href="{% url 'pages:home' %}" aria-label="{{ brand.name }} home">
+      <img class="brand__logo" src="{% static 'img/logo.svg' %}" alt="" width="40" height="40" />
+      <span class="brand__text">
+        <span class="brand__name">{{ brand.name }}</span>
+        <span class="brand__sub">Talent Management</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        {% for link in nav_links %}
+          {% url link.url_name as link_url %}
+          <li>
+            <a
+              href="{{ link_url }}"
+              class="site-nav__link"
+              {% if request.path == link_url %}aria-current="page"{% endif %}
+            >{{ link.label }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      data-menu-toggle
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg class="icon menu-toggle__open" aria-hidden="true"><use href="#icon-menu" /></svg>
+      <svg class="icon menu-toggle__close" aria-hidden="true"><use href="#icon-close" /></svg>
+      <span class="sr-only">Toggle navigation menu</span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <nav aria-label="Mobile">
+      <ul class="mobile-menu__list">
+        {% for link in nav_links %}
+          {% url link.url_name as link_url %}
+          <li>
+            <a
+              href="{{ link_url }}"
+              class="mobile-menu__link"
+              {% if request.path == link_url %}aria-current="page"{% endif %}
+            >{{ link.label }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>

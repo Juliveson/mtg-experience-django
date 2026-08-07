@@ -1,0 +1,29 @@
+{% load static %}<!doctype html>
+{% comment %}
+Rendered with an empty context by django.views.defaults.server_error, so this
+page cannot extend base.html or rely on context processors.
+{% endcomment %}
+<html lang="en-KE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Something went wrong | MTG Experience</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}" />
+    <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="section centered-panel">
+      <div class="container">
+        <div class="card confirmation">
+          <p class="error-code">500</p>
+          <h1 class="section-title">This page didn't load</h1>
+          <p class="prose">Something went wrong on our end. Try refreshing, or head back home.</p>
+          <div class="button-row button-row--center">
+            <a class="button button--primary" href="/">Go home</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

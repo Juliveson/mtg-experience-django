@@ -1,0 +1,54 @@
+{% load static %}
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <div class="brand brand--footer">
+        <img class="brand__logo" src="{% static 'img/logo.svg' %}" alt="" width="44" height="44" />
+        <span class="brand__name">{{ brand.name }}</span>
+      </div>
+      <p class="site-footer__blurb">
+        A talent management company built around creators. We discover, sign, develop and represent
+        entertainers, then connect them with brands and opportunities that actually move their
+        careers forward.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="site-footer__heading">Navigate</h2>
+      <ul class="site-footer__list">
+        {% for link in nav_links %}
+          <li><a href="{% url link.url_name %}">{{ link.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="site-footer__heading">Contact</h2>
+      <ul class="site-footer__list">
+        <li><a href="mailto:{{ brand.email }}">{{ brand.email }}</a></li>
+        <li><a href="tel:{{ brand.phone_href }}">{{ brand.phone }}</a></li>
+        <li>{{ brand.location }}</li>
+      </ul>
+      <ul class="social-list">
+        {% for social in socials %}
+          <li>
+            <a
+              class="social-list__link"
+              href="{{ social.href }}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#icon-{{ social.icon }}" /></svg>
+              <span class="sr-only">{{ brand.name }} on {{ social.label }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="container site-footer__bar">
+    <p>&copy; {% now "Y" %} {{ brand.name }}. All rights reserved.</p>
+    <p>Nairobi, Kenya. Representing creators across East Africa.</p>
+  </div>
+</footer>

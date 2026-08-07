@@ -1,0 +1,241 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_structured_data %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "{{ brand.name }}",
+    "url": "{{ site_root }}/",
+    "image": "{{ site_root }}{% static 'img/og-image.svg' %}",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "{{ brand.locality }}",
+      "addressCountry": "{{ brand.country }}"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Talent management services",
+      "itemListElement": [
+        {% for service in services %}
+        {
+          "@type": "Offer",
+          "itemOffered": { "@type": "Service", "name": "{{ service.title }}" }
+        }{% if not forloop.last %},{% endif %}
+        {% endfor %}
+      ]
+    }
+  }
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <span class="hero__glow hero__glow--one" aria-hidden="true"></span>
+  <span class="hero__glow hero__glow--two" aria-hidden="true"></span>
+
+  <div class="container hero__inner">
+    <div class="hero__copy reveal">
+      <span class="eyebrow-pill">Talent Management Company</span>
+      <h1 class="hero__title">Where Talent Becomes <span class="text-accent">Influence.</span></h1>
+      <p class="hero__lede">
+        MTG Experience discovers, develops and represents creators, helping them build powerful
+        brands and meaningful opportunities. We handle the business side of the craft, so the talent
+        we sign can keep doing what made people notice them in the first place.
+      </p>
+      <div class="button-row">
+        <a class="button button--primary" href="{% url 'pages:creators' %}">
+          Meet Our Creators
+          <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right" /></svg>
+        </a>
+        <a class="button button--ghost" href="{% url 'pages:contact' %}">Work With Us</a>
+      </div>
+    </div>
+
+    <div class="hero__media reveal" data-reveal-delay="120">
+      <img
+        class="hero__media-main"
+        src="{{ images.hero_main }}"
+        alt="Comedian performing to a live audience under stage lights"
+        width="1200"
+        height="800"
+        fetchpriority="high"
+      />
+      <img
+        class="hero__media-small"
+        src="{{ images.hero_studio }}"
+        alt="Creator recording content in a studio setup"
+        width="900"
+        height="600"
+        loading="lazy"
+      />
+      <img
+        class="hero__media-small"
+        src="{{ images.hero_crowd }}"
+        alt="Crowd cheering during a live entertainment show"
+        width="900"
+        height="600"
+        loading="lazy"
+      />
+    </div>
+  </div>
+
+  <svg class="section-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 80V32c240 40 480 40 720 8s480-40 720-8v48z" fill="currentColor" />
+  </svg>
+</section>
+
+<section class="section" aria-label="MTG Experience by the numbers">
+  <div class="container">
+    <ul class="stat-grid">
+      {% for stat in stats %}
+        <li class="card stat-card reveal" data-reveal-delay="{{ forloop.counter0|add:forloop.counter0 }}0">
+          <span class="icon-badge">
+            <svg class="icon" aria-hidden="true"><use href="#icon-{{ stat.icon }}" /></svg>
+          </span>
+          <p class="stat-card__value">
+            <span data-counter="{{ stat.value }}">0</span>{{ stat.suffix }}
+          </p>
+          <p class="stat-card__label">{{ stat.label }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container split">
+    <div class="reveal">
+      <img
+        class="media-frame"
+        src="{{ images.creator_desk }}"
+        alt="Creator editing video content at a desk"
+        width="900"
+        height="600"
+        loading="lazy"
+      />
+    </div>
+    <div class="reveal" data-reveal-delay="100">
+      <span class="eyebrow">About MTG Experience</span>
+      <h2 class="section-title">A management company built by people who understand the work.</h2>
+      <p class="prose">
+        MTG Experience began around the rise of Mokaya The Goat, then grew into something bigger
+        than one name. Today we sign and represent comedians, presenters, photographers and digital
+        creators who are serious about turning attention into a career.
+      </p>
+      <p class="prose">
+        Our work covers representation, creator development, brand partnerships and content
+        opportunities. We negotiate, we plan, we protect the brand, and we stay in it for the long
+        run rather than one campaign cycle.
+      </p>
+      <a class="link-arrow" href="{% url 'pages:about' %}">
+        Read our story
+        <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right" /></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="reveal">
+        <span class="eyebrow">Our Creators</span>
+        <h2 class="section-title">The roster we represent</h2>
+        <p class="section-subtitle">
+          A growing group of comedians, presenters and digital creators, each managed with the same
+          standard of care.
+        </p>
+      </div>
+      <a class="button button--ghost reveal" href="{% url 'pages:creators' %}">
+        View all creators
+        <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right" /></svg>
+      </a>
+    </div>
+
+    <ul class="card-grid card-grid--3">
+      {% for creator in featured_creators %}
+        <li class="card creator-card reveal" data-reveal-delay="{{ forloop.counter0 }}00">
+          <article>
+            <div class="creator-card__media">
+              <img
+                src="{{ creator.image }}"
+                alt="{{ creator.name }}, {{ creator.category }} creator at MTG Experience"
+                width="900"
+                height="600"
+                loading="lazy"
+              />
+            </div>
+            <div class="creator-card__body">
+              <span class="eyebrow">{{ creator.category }}</span>
+              <h3 class="creator-card__name">{{ creator.name }}</h3>
+              <p class="prose prose--sm">{{ creator.blurb }}</p>
+            </div>
+          </article>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">What We Do</span>
+      <h2 class="section-title">Four things we do properly</h2>
+      <p class="section-subtitle">
+        No long service menu. These are the areas where management actually changes a creator's
+        trajectory.
+      </p>
+    </div>
+
+    <ul class="card-grid card-grid--2">
+      {% for service in services %}
+        <li class="card service-card reveal" data-reveal-delay="{{ forloop.counter0 }}00">
+          <span class="service-card__index">0{{ forloop.counter }}</span>
+          <span class="icon-badge">
+            <svg class="icon" aria-hidden="true"><use href="#icon-{{ service.icon }}" /></svg>
+          </span>
+          <h3 class="card__title">{{ service.title }}</h3>
+          <p class="prose prose--sm">{{ service.body }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-card reveal">
+      <div class="cta-card__copy">
+        <h2 class="section-title">Looking for the right talent?</h2>
+        <p class="prose">
+          Partner with MTG Experience to connect with creators who can bring your next campaign to
+          life. Brands, agencies, event organisers and businesses all start in the same place: a
+          short conversation about what you need.
+        </p>
+        <p class="prose prose--sm">
+          Are you a creator instead? Tell us what you are building and we will take a look.
+        </p>
+        <div class="button-row">
+          <a class="button button--primary" href="{% url 'pages:contact' %}">
+            Work With Us
+            <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right" /></svg>
+          </a>
+          <a class="button button--outline" href="mailto:{{ brand.email }}">{{ brand.email }}</a>
+        </div>
+      </div>
+      <img
+        class="cta-card__image"
+        src="{{ images.meeting }}"
+        alt="Creative team meeting about a brand collaboration"
+        width="900"
+        height="600"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>
+{% endblock %}

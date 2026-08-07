@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_structured_data %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "{{ meta.title }}",
+    "url": "{{ canonical_url }}",
+    "description": "{{ meta.description }}",
+    "mainEntity": { "@id": "{{ site_root }}/#organization" },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site_root }}/" },
+        { "@type": "ListItem", "position": 2, "name": "About", "item": "{{ canonical_url }}" }
+      ]
+    }
+  }
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+  <div class="container reveal">
+    <span class="eyebrow">About Us</span>
+    <h1 class="page-intro__title">We manage creators like the businesses they are.</h1>
+    <p class="page-intro__subtitle">
+      MTG Experience is a talent management company based in Nairobi. We sign creators, build their
+      brands and place them in front of the right audiences and partners.
+    </p>
+  </div>
+  <svg class="section-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 80V32c240 40 480 40 720 8s480-40 720-8v48z" fill="currentColor" />
+  </svg>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div class="reveal">
+      <h2 class="section-title">The company story</h2>
+      <p class="prose">
+        MTG Experience grew out of the momentum behind Mokaya The Goat. Managing one busy comedy
+        career made something obvious very quickly: talent in this market rarely fails for lack of
+        ability. It stalls because nobody is handling contracts, scheduling, pricing, brand
+        positioning and long term planning.
+      </p>
+      <p class="prose">
+        So we built the structure we wished existed, then opened it to other creators. Today MTG
+        Experience represents comedians, presenters, photographers and digital creators, and works
+        with brands, agencies, event organisers and media houses who need talent that delivers.
+      </p>
+      <p class="prose">
+        Our focus is representation, creator development, brand partnerships, content opportunities
+        and professional growth, held together by relationships we intend to keep for years.
+      </p>
+    </div>
+    <div class="reveal" data-reveal-delay="100">
+      <img
+        class="media-frame media-frame--tall"
+        src="{{ images.stage }}"
+        alt="Performer on stage in front of a live audience"
+        width="1100"
+        height="800"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">How We Got Here</span>
+      <h2 class="section-title">Three chapters, so far</h2>
+    </div>
+    <ol class="timeline">
+      {% for milestone in milestones %}
+        <li class="card timeline__item reveal" data-reveal-delay="{{ forloop.counter0 }}00">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <span class="eyebrow">{{ milestone.year }}</span>
+          <p class="prose prose--sm">{{ milestone.body }}</p>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split split--reverse">
+    <div class="reveal">
+      <img
+        class="media-frame"
+        src="{{ images.film_set }}"
+        alt="Behind the scenes of a creator video shoot"
+        width="900"
+        height="600"
+        loading="lazy"
+      />
+    </div>
+    <div class="reveal" data-reveal-delay="100">
+      <span class="eyebrow">How We Work</span>
+      <h2 class="section-title">Three things we refuse to compromise on</h2>
+      <div class="value-list">
+        {% for value in values %}
+          <div class="value-list__item">
+            <h3 class="value-list__title">{{ value.title }}</h3>
+            <p class="prose prose--sm">{{ value.body }}</p>
+          </div>
+        {% endfor %}
+      </div>
+      <a class="link-arrow" href="{% url 'pages:creators' %}">
+        See who we represent
+        <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right" /></svg>
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

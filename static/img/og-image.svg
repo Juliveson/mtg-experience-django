@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="MTG Experience — Where talent becomes influence.">
+  <defs>
+    <linearGradient id="og-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#eef0fd" />
+    </linearGradient>
+    <linearGradient id="og-mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5566e8" />
+      <stop offset="1" stop-color="#232c86" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#og-bg)" />
+  <circle cx="1080" cy="90" r="220" fill="#3f4fd0" opacity="0.10" />
+  <circle cx="120" cy="580" r="170" fill="#f5a524" opacity="0.14" />
+
+  <g transform="translate(96 150)">
+    <rect width="96" height="96" rx="24" fill="url(#og-mark)" />
+    <path d="M21 68V32.2c0-1.4 1.7-2 2.6-.9L36 45l12.4-13.7c.9-1.1 2.6-.5 2.6.9V68" fill="none" stroke="#fff" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M57 33h21M67.5 33v35" fill="none" stroke="#f5a524" stroke-width="6.6" stroke-linecap="round" />
+  </g>
+
+  <text x="96" y="330" font-family="'Bricolage Grotesque', 'Segoe UI', sans-serif" font-size="76" font-weight="800" fill="#171b2e">
+    MTG Experience
+  </text>
+  <text x="96" y="410" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="40" font-weight="600" fill="#3f4fd0">
+    Where talent becomes influence.
+  </text>
+  <text x="96" y="470" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="28" fill="#5c6178">
+    Talent management for creators — Nairobi, Kenya
+  </text>
+  <rect x="96" y="516" width="220" height="6" rx="3" fill="#f5a524" />
+</svg>
