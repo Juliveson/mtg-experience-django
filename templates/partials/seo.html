@@ -5,6 +5,7 @@
 <link rel="canonical" href="{{ canonical_url }}" />
 <meta name="robots" content="{{ robots_content|default:'index, follow, max-image-preview:large, max-snippet:-1' }}" />
 <meta name="author" content="{{ brand.name }}" />
+<meta name="application-name" content="{{ brand.name }}" />
 <meta name="theme-color" content="#3f4fd0" />
 <meta name="geo.region" content="KE-30" />
 <meta name="geo.placename" content="Nairobi" />
@@ -15,13 +16,18 @@
 <meta property="og:title" content="{{ title }}" />
 <meta property="og:description" content="{{ description }}" />
 <meta property="og:url" content="{{ canonical_url }}" />
-<meta property="og:image" content="{{ site_root }}{% static 'img/og-image.svg' %}" />
+<meta property="og:image" content="{{ site_root }}{% static 'img/logo.png' %}" />
+<meta property="og:image:secure_url" content="{{ site_root }}{% static 'img/logo.png' %}" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="150" />
+<meta property="og:image:height" content="150" />
+{% if facebook_app_id %}<meta property="fb:app_id" content="{{ facebook_app_id }}" />{% endif %}
 <meta property="og:image:alt" content="{{ brand.name }} — {{ brand.tagline }}" />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="{{ title }}" />
 <meta name="twitter:description" content="{{ description }}" />
-<meta name="twitter:image" content="{{ site_root }}{% static 'img/og-image.svg' %}" />
+<meta name="twitter:image" content="{{ site_root }}{% static 'img/logo.png' %}" />
 
 {% endwith %}
 {% include "partials/structured_data.html" %}

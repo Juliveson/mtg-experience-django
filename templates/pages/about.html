@@ -24,12 +24,7 @@
 {% block content %}
 <section class="page-intro">
   <div class="container reveal">
-    <span class="eyebrow">About Us</span>
     <h1 class="page-intro__title">We manage creators like the businesses they are.</h1>
-    <p class="page-intro__subtitle">
-      MTG Experience is a talent management company based in Nairobi. We sign creators, build their
-      brands and place them in front of the right audiences and partners.
-    </p>
   </div>
   <svg class="section-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 80V32c240 40 480 40 720 8s480-40 720-8v48z" fill="currentColor" />
@@ -72,14 +67,13 @@
 <section class="section section--tint">
   <div class="container">
     <div class="reveal">
-      <span class="eyebrow">How We Got Here</span>
       <h2 class="section-title">Three chapters, so far</h2>
     </div>
     <ol class="timeline">
       {% for milestone in milestones %}
         <li class="card timeline__item reveal" data-reveal-delay="{{ forloop.counter0 }}00">
           <span class="timeline__marker" aria-hidden="true"></span>
-          <span class="eyebrow">{{ milestone.year }}</span>
+          <span class="timeline__year">{{ milestone.year }}</span>
           <p class="prose prose--sm">{{ milestone.body }}</p>
         </li>
       {% endfor %}
@@ -100,7 +94,6 @@
       />
     </div>
     <div class="reveal" data-reveal-delay="100">
-      <span class="eyebrow">How We Work</span>
       <h2 class="section-title">Three things we refuse to compromise on</h2>
       <div class="value-list">
         {% for value in values %}

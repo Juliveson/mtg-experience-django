@@ -43,12 +43,7 @@
 {% block content %}
 <section class="page-intro">
   <div class="container reveal">
-    <span class="eyebrow">Our Creators</span>
     <h1 class="page-intro__title">A roster built on personality and consistency.</h1>
-    <p class="page-intro__subtitle">
-      Every creator we sign brings a distinct voice and a real audience. We handle representation,
-      planning and partnerships so their work keeps growing.
-    </p>
   </div>
   <svg class="section-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 80V32c240 40 480 40 720 8s480-40 720-8v48z" fill="currentColor" />
@@ -71,7 +66,7 @@
               />
             </div>
             <div class="creator-card__body">
-              <span class="eyebrow-pill eyebrow-pill--sm">{{ creator.category }}</span>
+              <span class="creator-card__category">{{ creator.category }}</span>
               <h2 class="creator-card__name">{{ creator.name }}</h2>
               <p class="prose prose--sm">{{ creator.blurb }}</p>
               <a class="link-arrow" href="{{ creator.link }}" target="_blank" rel="noopener noreferrer">
@@ -89,7 +84,6 @@
 <section class="section section--tint">
   <div class="container split">
     <div class="reveal">
-      <span class="eyebrow">Join MTG</span>
       <h2 class="section-title">Think you should be on this list?</h2>
       <p class="prose">
         We sign a small number of creators at a time, because management only works when it is hands

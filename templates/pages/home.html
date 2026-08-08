@@ -8,7 +8,7 @@
     "@type": "ProfessionalService",
     "name": "{{ brand.name }}",
     "url": "{{ site_root }}/",
-    "image": "{{ site_root }}{% static 'img/og-image.svg' %}",
+    "image": "{{ site_root }}{% static 'img/logo.png' %}",
     "priceRange": "$$",
     "address": {
       "@type": "PostalAddress",
@@ -32,14 +32,15 @@
 {% endblock %}
 
 {% block content %}
-<section class="hero">
+<section class="hero" data-hero>
   <span class="hero__glow hero__glow--one" aria-hidden="true"></span>
   <span class="hero__glow hero__glow--two" aria-hidden="true"></span>
 
   <div class="container hero__inner">
-    <div class="hero__copy reveal">
-      <span class="eyebrow-pill">Talent Management Company</span>
-      <h1 class="hero__title">Where Talent Becomes <span class="text-accent">Influence.</span></h1>
+    <div class="hero__copy">
+      <h1 class="hero__title" aria-label="Where Talent Becomes Influence.">
+        <span class="typewriter" data-typewriter data-typewriter-text="Where Talent Becomes " data-typewriter-accent="Influence."><span class="typewriter__text">Where Talent Becomes </span><span class="typewriter__accent text-accent">Influence.</span><span class="typewriter__cursor" aria-hidden="true"></span></span>
+      </h1>
       <p class="hero__lede">
         MTG Experience discovers, develops and represents creators, helping them build powerful
         brands and meaningful opportunities. We handle the business side of the craft, so the talent
@@ -50,11 +51,14 @@
           Meet Our Creators
           <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right" /></svg>
         </a>
-        <a class="button button--ghost" href="{% url 'pages:contact' %}">Work With Us</a>
+        <a class="button button--ghost button--hero-secondary" href="{% url 'pages:contact' %}">
+          Work With Us
+          <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right" /></svg>
+        </a>
       </div>
     </div>
 
-    <div class="hero__media reveal" data-reveal-delay="120">
+    <div class="hero__media reveal" data-reveal-delay="30">
       <img
         class="hero__media-main"
         src="{{ images.hero_main }}"
@@ -118,7 +122,6 @@
       />
     </div>
     <div class="reveal" data-reveal-delay="100">
-      <span class="eyebrow">About MTG Experience</span>
       <h2 class="section-title">A management company built by people who understand the work.</h2>
       <p class="prose">
         MTG Experience began around the rise of Mokaya The Goat, then grew into something bigger
@@ -142,12 +145,7 @@
   <div class="container">
     <div class="section-head">
       <div class="reveal">
-        <span class="eyebrow">Our Creators</span>
         <h2 class="section-title">The roster we represent</h2>
-        <p class="section-subtitle">
-          A growing group of comedians, presenters and digital creators, each managed with the same
-          standard of care.
-        </p>
       </div>
       <a class="button button--ghost reveal" href="{% url 'pages:creators' %}">
         View all creators
@@ -169,7 +167,7 @@
               />
             </div>
             <div class="creator-card__body">
-              <span class="eyebrow">{{ creator.category }}</span>
+                <span class="creator-card__category">{{ creator.category }}</span>
               <h3 class="creator-card__name">{{ creator.name }}</h3>
               <p class="prose prose--sm">{{ creator.blurb }}</p>
             </div>
@@ -183,12 +181,7 @@
 <section class="section section--tint">
   <div class="container">
     <div class="reveal">
-      <span class="eyebrow">What We Do</span>
       <h2 class="section-title">Four things we do properly</h2>
-      <p class="section-subtitle">
-        No long service menu. These are the areas where management actually changes a creator's
-        trajectory.
-      </p>
     </div>
 
     <ul class="card-grid card-grid--2">

@@ -60,7 +60,10 @@ drops obvious bot traffic.
 
 ## Production notes
 
-Set `DJANGO_DEBUG=False`, a real `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, and `SITE_DOMAIN`
-(used for canonical URLs, Open Graph images and JSON-LD). With `DEBUG=False` static files are
-served by WhiteNoise from hashed, compressed filenames, so run `collectstatic` on deploy. Serve
-with `gunicorn config.wsgi`.
+Set `DJANGO_DEBUG=False`, a real `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `DATABASE_URL`, and
+`SITE_DOMAIN` (used for canonical URLs, Open Graph images and JSON-LD). Railway uses
+`railway.toml` to collect static files, run migrations, ensure the environment-configured
+superadmin exists, and serve the site with Gunicorn. Set
+`DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_EMAIL`, and `DJANGO_SUPERUSER_PASSWORD` as private
+Railway variables before the first deploy. With `DEBUG=False`, static files are served by
+WhiteNoise from hashed, compressed filenames.

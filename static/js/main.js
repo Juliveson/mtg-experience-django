@@ -95,6 +95,64 @@
     });
   }
 
+  /* ------------------------------------------------------ hero typewriter -- */
+
+  function initHero() {
+    var hero = document.querySelector("[data-hero]");
+    var typewriter = hero && hero.querySelector("[data-typewriter]");
+    if (!hero || !typewriter) return;
+
+    var text = typewriter.querySelector(".typewriter__text");
+    var accent = typewriter.querySelector(".typewriter__accent");
+    var textValue = typewriter.dataset.typewriterText || "";
+    var accentValue = typewriter.dataset.typewriterAccent || "";
+
+    function finish() {
+      text.textContent = textValue;
+      accent.textContent = accentValue;
+      hero.dataset.heroStage = "media";
+    }
+
+    if (prefersReducedMotion) {
+      finish();
+      return;
+    }
+
+    hero.classList.add("hero--animating");
+    text.textContent = "";
+    accent.textContent = "";
+
+    function typeInto(element, value, done) {
+      var index = 0;
+
+      function next() {
+        element.textContent = value.slice(0, index);
+        index += 1;
+        if (index <= value.length) {
+          window.setTimeout(next, 16);
+        } else if (done) {
+          done();
+        }
+      }
+
+      next();
+    }
+
+    typeInto(text, textValue, function () {
+      typeInto(accent, accentValue, function () {
+        window.setTimeout(function () {
+          hero.dataset.heroStage = "lede";
+        }, 70);
+        window.setTimeout(function () {
+          hero.dataset.heroStage = "buttons";
+        }, 150);
+        window.setTimeout(function () {
+          hero.dataset.heroStage = "media";
+        }, 260);
+      });
+    });
+  }
+
   /* -------------------------------------------------- animated counters -- */
 
   function animateCounter(el) {
@@ -148,6 +206,7 @@
   document.documentElement.classList.remove("no-js");
   initMobileMenu();
   initHeaderScroll();
+  initHero();
   initReveal();
   initCounters();
 })();

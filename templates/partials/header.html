@@ -2,11 +2,7 @@
 <header class="site-header" data-header>
   <div class="container site-header__inner">
     <a class="brand" href="{% url 'pages:home' %}" aria-label="{{ brand.name }} home">
-      <img class="brand__logo" src="{% static 'img/logo.svg' %}" alt="" width="40" height="40" />
-      <span class="brand__text">
-        <span class="brand__name">{{ brand.name }}</span>
-        <span class="brand__sub">Talent Management</span>
-      </span>
+      <img class="brand__logo" src="{% static 'img/logo.png' %}" alt="{{ brand.name }}" width="40" height="40" />
     </a>
 
     <nav class="site-nav" aria-label="Primary">

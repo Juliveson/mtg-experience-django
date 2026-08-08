@@ -3,6 +3,8 @@
 import os
 from pathlib import Path
 
+import dj_database_url
+from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -24,6 +26,13 @@ def env_list(name: str, default: str) -> list[str]:
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "django-insecure-dev-key-not-for-production")
 
 DEBUG = env_bool("DJANGO_DEBUG", True)
+
+if not DEBUG and (
+    not SECRET_KEY
+    or SECRET_KEY.startswith("django-insecure-")
+    or SECRET_KEY == "change-me"
+):
+    raise ImproperlyConfigured("DJANGO_SECRET_KEY must be set to a strong production secret.")
 
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,[::1]")
 
@@ -79,6 +88,13 @@ DATABASES = {
     }
 }
 
+if os.environ.get("DATABASE_URL"):
+    DATABASES["default"] = dj_database_url.parse(
+        os.environ["DATABASE_URL"],
+        conn_max_age=600,
+        conn_health_checks=True,
+    )
+
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
@@ -110,8 +126,11 @@ STORAGES = {
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Absolute URLs for canonical tags, sitemap entries and structured data.
-SITE_DOMAIN = os.environ.get("SITE_DOMAIN", "mtgexperience.co.ke")
+SITE_DOMAIN = os.environ.get(
+    "SITE_DOMAIN", os.environ.get("RAILWAY_PUBLIC_DOMAIN", "mtgexperience.co.ke")
+)
 SITE_PROTOCOL = os.environ.get("SITE_PROTOCOL", "https")
+FACEBOOK_APP_ID = os.environ.get("FACEBOOK_APP_ID", "")
 
 # Security headers, only meaningful behind TLS in production.
 SECURE_CONTENT_TYPE_NOSNIFF = True
